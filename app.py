@@ -185,7 +185,7 @@ if "res" in st.session_state:
         st.caption("買點 = 突破近50日高點且量比放大;停損 = 買點下方 8%。")
 
     with st.expander("全部檢查結果"):
-        st.dataframe(df[cols], use_container_width=True)
+        st.dataframe(df[[c for c in cols if c in df.columns]], use_container_width=True)
 
 st.divider()
 st.caption("僅供研究參考,非投資建議。財報資料來自 yfinance,可能有缺漏。")
